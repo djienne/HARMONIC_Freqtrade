@@ -1,4 +1,36 @@
 {
+    "log_config": {
+        "version": 1,
+        "disable_existing_loggers": false,
+        "formatters": {
+            "basic": {
+                "format": "%(message)s"
+            },
+            "standard": {
+                "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+            }
+        },
+        "handlers": {
+            "console": {
+                "class": "freqtrade.loggers.ft_rich_handler.FtRichHandler",
+                "formatter": "basic"
+            },
+            "file": {
+                "class": "logging.handlers.RotatingFileHandler",
+                "formatter": "standard",
+                "filename": "user_data/logs/freqtrade.log",
+                "maxBytes": 5242880,
+                "backupCount": 1,
+                "delay": true
+            }
+        },
+        "root": {
+            "handlers": [
+                "console"
+            ],
+            "level": "INFO"
+        }
+    },
     "max_open_trades": 2,
     "stake_currency": "USDT",
     "stake_amount": "unlimited",
@@ -39,11 +71,11 @@
         "password": "",
         "ccxt_config": {
             "enableRateLimit": true,
-            "rateLimit": 1300
+            "rateLimit": 1150
         },
         "ccxt_async_config": {
             "enableRateLimit": true,
-            "rateLimit": 1300
+            "rateLimit": 1150
         },
         "pair_whitelist": [
             "BTC/USDT:USDT",
