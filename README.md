@@ -163,7 +163,7 @@ research, including fees, funding, slippage and parameter sensitivity.
 The September 30, 2026 review passed 9 pipeline tests and 8 legacy validator
 checks. Full computation on 709,857 real candles per pair agreed with six
 historical prefixes ending on signals, and adding 13 candles preserved both
-histories. At the configured 0.1 CPU limit, full computation took about 20–22
+histories. At the 0.1 CPU limit configured then, full computation took about 20–22
 seconds per pair. The native 2025-01-01 through 2025-11-26 backtest completed
 with 13 trades, using the supplied parameters, fees, funding data and five-minute
 candles (no finer detail data). This is an execution check, not a performance
