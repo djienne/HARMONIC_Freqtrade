@@ -123,8 +123,12 @@ Research scripts run in Docker with `research/` mounted. From Git Bash, prefix
   sighting time, the file revision, the fingerprint, signal, data_ok, the flags and OHLC.
   `research/compare_live_ledger.py [--recompute]` diffs those decisions against the
   producer's final signals and links any mismatch to logged repairs. It also reports
-  missed decisions and latency. The first natural live long is the end-to-end proof:
-  its trade, ledger row and backtest trade must share the entry candle.
+  missed decisions and latency.
+- **First natural longs, 2026-12-04 and 05 (ETH), checked 2026-12-26.** 0 ledger mismatches and
+  0 differing signal rows since 2025-01-01. On 5 December the live trade opened on the backtest's
+  candle (12:52:49 at 1308.75 against 12:50 at 1303.63, 0.4% worse). The other entry was 32 min
+  late, and both exits were 24 and 31 min late, because game mode had stopped both containers on
+  this PC (60 of 930 hours since 18 November). Leave such hours out of any live/backtest comparison.
 
 Only live and dry-run read the producer's signal files. Every other run mode,
 including Freqtrade's `lookahead-analysis` and `recursive-analysis`, runs the
